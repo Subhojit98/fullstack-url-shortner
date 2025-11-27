@@ -40,6 +40,7 @@ import { createCustomLink } from "@/data/allQueryRequest"
 import { toast } from "sonner"
 import CustomPagination from "./Pagination"
 import Spinner from "@/components/ui/spinner"
+import { cn } from "@/lib/utils"
 
 
 
@@ -77,7 +78,7 @@ export function DataTable<TData, TValue>({
     })
     const { user } = useAppContext()
     const queryClient = useQueryClient()
-    const { register, reset, handleSubmit, formState: { errors } } = useForm({
+    const { register, reset, handleSubmit, formState: { errors } } = useForm<z.infer<typeof LinkSchema>>({
         resolver: zodResolver(LinkSchema)
     })
     const mutation = useMutation({
@@ -135,13 +136,17 @@ export function DataTable<TData, TValue>({
                             <DialogDescription className="text-xs sm:text-sm">Please provide the email associated with the link.</DialogDescription>
 
                             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10 mt-5 ">
-                                <div className="grid gap-4">
+                                <div className="grid gap-4 text-slate-500">
                                     <Label htmlFor="title">Title</Label>
                                     <Input
                                         {...register("title")}
                                         id="title"
                                         placeholder="My Link"
-                                        className="py-6"
+                                        aria-invalid={!!errors.title}
+                                        className={cn(
+                                            "py-6 transition-colors focus-visible:border-green-500 text-gray-800",
+                                            errors.title && "border-red-400"
+                                        )}
                                     />
                                     {errors?.title && (
                                         <p className="text-red-500 text-xs ml-1.5 inline-flex items-center gap-1">
@@ -150,13 +155,17 @@ export function DataTable<TData, TValue>({
                                         </p>
                                     )}
                                 </div>
-                                <div className="grid gap-4">
+                                <div className="grid gap-4 text-slate-500">
                                     <Label htmlFor="url">Original URL</Label>
                                     <Input
                                         {...register("url")}
                                         id="url"
                                         placeholder="https://example.com"
-                                        className="py-6"
+                                        aria-invalid={!!errors.url}
+                                        className={cn(
+                                            "py-6 transition-colors focus-visible:border-green-500 text-gray-800",
+                                            errors.url && "border-red-400"
+                                        )}
                                     />
                                     {errors?.url && (
                                         <p className="text-red-500 text-xs ml-1.5 inline-flex items-center gap-1">
@@ -165,13 +174,17 @@ export function DataTable<TData, TValue>({
                                         </p>
                                     )}
                                 </div>
-                                <div className="grid gap-4">
+                                <div className="grid gap-4 text-slate-500">
                                     <Label htmlFor="url-name">Custom URL Identifier</Label>
                                     <Input
                                         id="url-name"
                                         {...register("customUrlName")}
                                         placeholder="my-portfolio"
-                                        className="py-6"
+                                        aria-invalid={!!errors.customUrlName}
+                                        className={cn(
+                                            "py-6 transition-colors focus-visible:border-green-500 text-gray-800",
+                                            errors.customUrlName && "border-red-400"
+                                        )}
                                     />
                                     {errors?.customUrlName && (
                                         <p className="text-red-500 text-xs ml-1.5 inline-flex items-center gap-1">

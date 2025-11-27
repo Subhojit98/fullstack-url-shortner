@@ -63,6 +63,7 @@ export function LoginForm({
   const onSubmit = (data: z.infer<typeof LoginSchema>) => {
 
     const loadingToast = toast.loading("Logging in...")
+
     mutation.mutate(data, {
       onSuccess: () => {
         toast.dismiss(loadingToast)
@@ -70,7 +71,6 @@ export function LoginForm({
         router.push("/dashboard")
       },
       onError: (error) => {
-        console.log("Error logging in:", error)
         toast.dismiss(loadingToast)
         toast.error("Error while logging in: " + (error as Error).message, {
           position: "top-right"
@@ -79,7 +79,6 @@ export function LoginForm({
       onSettled: () => {
         reset()
         setShowPassword(false)
-        toast.dismiss(loadingToast)
       }
     })
   }
@@ -122,8 +121,10 @@ export function LoginForm({
                   <Input
                     {...register("email")}
                     id="email"
+                    aria-invalid={!!errors.email}
                     type="email"
                     placeholder="m@example.com"
+                    className={cn("focus-visible:border-green-400", "aria-invalid:border-red-400")}
                   />
                   {errors?.email && (
                     <p className="text-red-500 text-xs ml-1.5 inline-flex items-center gap-1">
@@ -148,7 +149,7 @@ export function LoginForm({
                         {showPassword ? <EyeOff size={20} /> : <Eye size={20} className="opacity-50" />}
                       </Button>
                     }
-                    <Input {...register("password")} id="password" name="password" type={showPassword ? "text" : "password"} className="pr-10" />
+                    <Input aria-invalid={!!errors.password} {...register("password")} id="password" name="password" type={showPassword ? "text" : "password"} className={cn("focus-visible:border-green-400", "pr-10", "invalid:border-red-400")} />
 
                   </div>
                   {errors?.password && (

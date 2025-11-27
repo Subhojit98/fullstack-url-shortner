@@ -1,5 +1,4 @@
 import Table from "./components/Table"
-
 const page = () => {
 
     return (

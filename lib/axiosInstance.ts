@@ -13,6 +13,8 @@ let failedQueue: Array<{
 	reject: (reason?: unknown) => void;
 }> = [];
 
+
+const AUTH_WHITELIST = ["/api/users/login", "/api/users/signup"]
 const processQueue = (error: unknown, token: string | null = null) => {
 	failedQueue.forEach((prom) => {
 		if (error) {
@@ -32,7 +34,8 @@ axiosInstance.interceptors.response.use(
 		const originalRequest = error.config;
 
 		// prevent infinite loop
-		if (error.response?.status === 401 && !originalRequest._retry) {
+		if (error.response?.status === 401 && !originalRequest._retry  &&
+  !AUTH_WHITELIST.includes(originalRequest.url ?? "")) {
 			if (isRefreshing) {
 				return new Promise(function (resolve, reject) {
 					failedQueue.push({ resolve, reject });

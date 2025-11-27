@@ -8,9 +8,7 @@ const Table = () => {
     const { user } = useAppContext()
 
     return (
-
         <DataTable columns={columns} data={user?.createdLinks || []} />
-
     )
 }
 

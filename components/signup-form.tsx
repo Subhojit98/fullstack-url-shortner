@@ -94,8 +94,9 @@ export function SignupForm({
             </div>
             <div className="grid gap-6">
                 <div className="grid gap-3">
-                    <Label htmlFor="username">Username <span className="text-red-500">*</span></Label>
-                    <Input {...register("username")} id="username" name="username" type="text" placeholder="john_doe" />
+                    <Label htmlFor="username" className="after:content-['*'] after:text-red-500">Username</Label>
+                    <Input {...register("username")} aria-invalid={!!errors.username} id="username" name="username" type="text" placeholder="john_doe"
+                        className={cn("focus-visible:border-green-500 outline-none", "invalid:border-red-500")} />
                     {errors?.username && (
                         <p className="text-red-500 text-xs ml-1.5 inline-flex items-center gap-1">
                             <Info className="" size={13} />
@@ -104,8 +105,9 @@ export function SignupForm({
                     )}
                 </div>
                 <div className="grid gap-3">
-                    <Label htmlFor="email">Email <span className="text-red-500">*</span></Label>
-                    <Input {...register("email")} id="email" name="email" type="email" placeholder="m@example.com" />
+                    <Label htmlFor="email" className="after:content-['*'] after:text-red-500">Email</Label>
+                    <Input {...register("email")} aria-invalid={!!errors.email} id="email" name="email" type="email" placeholder="m@example.com"
+                        className={cn("focus-visible:border-green-500", "invalid:border-red-500")} />
                     {errors?.email && (
                         <p className="text-red-500 text-xs ml-1.5 inline-flex items-center gap-1">
                             <Info className="" size={13} />
@@ -117,7 +119,7 @@ export function SignupForm({
 
                 <div className="grid gap-3">
                     <div className="flex items-center">
-                        <Label htmlFor="password">Password <span className="text-red-500">*</span></Label>
+                        <Label htmlFor="password" className="after:content-['*'] after:text-red-500">Password</Label>
 
                     </div>
                     <div className="relative">
@@ -132,7 +134,9 @@ export function SignupForm({
                                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} className="opacity-50" />}
                             </Button>
                         }
-                        <Input {...register("password")} id="password" name="password" type={showPassword ? "text" : "password"} className="pr-10" />
+                        <Input {...register("password")} aria-invalid={!!errors.password} id="password" name="password" type={showPassword ? "text" : "password"}
+                            className={cn("pr-10", "focus-visible:border-green-500",
+                                "invalid:border-red-500")} />
 
                     </div>
                     {errors?.password && (

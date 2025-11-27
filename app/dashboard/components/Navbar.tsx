@@ -1,5 +1,4 @@
 "use client"
-// import logo from "@/app/assets/images/logo.png"
 import logo from "@/app/assets/images/logo-1.png"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -70,7 +69,7 @@ const Navbar = () => {
                 <MenubarMenu>
                     <MenubarTrigger>
                         <Avatar className="size-11 sm:size-14 cursor-pointer">
-                            <AvatarImage src={`${user?.avatar || ""}`} />
+                            <AvatarImage src={`${user?.avatar || ""}`} alt="user avatar" />
 
                             {
                                 !user?.avatar && <AvatarFallback className="text-lg hover:bg-slate-200 duration-300 ease-in-out">{getShortName(user?.username || "")}</AvatarFallback>
@@ -78,7 +77,7 @@ const Navbar = () => {
                         </Avatar>
                     </MenubarTrigger>
                     <MenubarContent>
-                        <MenubarItem className="uppercase font-semibold ">
+                        <MenubarItem className="uppercase font-semibold">
                             {user?.username}
                         </MenubarItem>
                         <MenubarSeparator />
